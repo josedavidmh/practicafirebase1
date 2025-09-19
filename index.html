@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-analytics.js";
+  import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyD3SFrD0b3XpL038bMs5TonW_droLHxBD8",
+    authDomain: "estudiantes-35fa8.firebaseapp.com",
+    projectId: "estudiantes-35fa8",
+    storageBucket: "estudiantes-35fa8.firebasestorage.app",
+    messagingSenderId: "1527135377",
+    appId: "1:1527135377:web:7cf768cdf35eb01fea5330",
+    measurementId: "G-14Z9FTF6H2"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  
+// Initialize Cloud Firestore and get a reference to the service
+const db = getFirestore(app);
+
+    // 🔹 Ejemplo: guardar un estudiante
+    async function guardarEstudiante() {
+      try {
+        const docRef = await addDoc(collection(db, "estudiantes"), {
+          nombre: "Carlos",
+          apellido: "Pérez",
+          edad: 21,
+          correo: "carlos.perez@correo.com"
+        });
+        console.log("Estudiante registrado con ID:", docRef.id);
+      } catch (e) {
+        console.error("Error al agregar estudiante:", e);
+      }
+    }
+
+    // 🔹 Ejemplo: obtener estudiantes
+    async function obtenerEstudiantes() {   
+        const querySnapshot = await getDocs(collection(db, "Coleccion_estudiantes"));
+       querySnapshot.forEach((doc) => {
+       console.log(`${doc.id} => ${doc.data().nombres}`);
+       document.write(`${doc.id} =><br>`)
+       document.write(`${doc.data().nombres}, ${doc.data().apellidos}, ${doc.data().telefono}, ${doc.data().edad},
+       ${doc.data().correo}, ${doc.data().direccion}, ${doc.data().universidad}, ${doc.data().semestre}, 
+       ${doc.data().jornada}, ${doc.data().sexo}<hr><br>`)
+
+    });
+    }
+
+    // Ejecutar funciones de ejemplo
+    //guardarEstudiante();
+    obtenerEstudiantes();
+  </script>
+</head>
+<body>
+<h1>Conexión a Firebase con Vanilla JS</h1>
+
+</body>
+</html>
